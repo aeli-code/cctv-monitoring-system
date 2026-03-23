@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CCTV Monitoring – Taguig Lakeshore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <img src="assets/taguig.png" alt="Taguig Seal" class="logo">
+      <div>
+        <h1>TAGUIG LAKESHORE SATELLITE OFFICE</h1>
+        <p>Park Surveillance Monitoring System</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="live-indicator">● LIVE</div>
+      <div id="clock" class="clock">--:--:--</div>
+      <div id="dateLabel" class="date-label">---</div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Search -->
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍  Search camera or IP..." oninput="searchCameras()">
+      </div>
+
+      <!-- Gate Modules -->
+      <div id="gateList" class="gate-list">
+        <!-- Dynamically generated -->
+      </div>
+
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <span id="viewTitle" class="view-title">All Cameras</span>
+        <div class="toolbar-right">
+          <span id="camCount" class="cam-count">0 cameras</span>
+          <button class="btn-grid" onclick="setGrid(2)" title="2 columns">▦ 2</button>
+          <button class="btn-grid" onclick="setGrid(3)" title="3 columns">▦ 3</button>
+          <button class="btn-grid active" onclick="setGrid(4)" title="4 columns">▦ 4</button>
+          <button class="btn-reload" onclick="reloadAll()">⟳ Reload All</button>
+        </div>
+      </div>
+
+      <!-- Camera Grid -->
+      <div id="cameraGrid" class="camera-grid cols-4">
+        <!-- Dynamically generated -->
+      </div>
+
+      <!-- No results -->
+      <div id="noResults" class="no-results" style="display:none;">
+        No cameras found matching your search.
+      </div>
+
+    </main>
+  </div>
+
+  <!-- JSMpeg player library (plays MPEG1 from WebSocket) -->
+  <script src="jsmpeg.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
